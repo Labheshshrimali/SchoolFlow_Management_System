@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SchoolFlow · Sign in</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <div class="brand-mark">S</div>
+    <p class="eyebrow">CAMPUS OPERATIONS PLATFORM</p>
+    <h1>Welcome to <span>SchoolFlow</span></h1>
+    <p class="muted">One connected workspace for events, approvals and budgets.</p>
+    <form id="loginForm" class="login-card">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="username" value="admin@schoolflow.demo" required>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" value="admin123" required>
+      <button class="primary full">Sign in to workspace <span>→</span></button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <div class="demo-box"><b>Demo accounts</b>
+      <div>Admin: admin@schoolflow.demo / admin123</div>
+      <div>Principal: principal@schoolflow.demo / demo123</div>
+      <div>Teacher: teacher@schoolflow.demo / demo123</div>
+      <div>Department Head (Cultural): hod@schoolflow.demo / demo123</div>
+      <div>Department Head (Science): hod.science@schoolflow.demo / demo123</div>
+      <div>Student: student@schoolflow.demo / demo123</div>
+    </div>
+    <p class="tiny">Academic prototype · Sample data only</p>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async event => {
+      event.preventDefault();
+      const error = document.getElementById('error');
+      error.textContent = '';
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Sign in failed');
+        location.href = '/';
+      } catch (reason) {
+        error.textContent = reason.message;
+      }
+    });
+  </script>
+</body>
+</html>
